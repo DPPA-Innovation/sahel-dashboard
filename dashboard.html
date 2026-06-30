@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sahel OSINT Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<style>
+  :root{
+    --bg:#0c0f12; --panel:#13171b; --border:#262b30; --text:#e7e9ea; --muted:#8a9199;
+    --strike:#ff4d4f; --combat:#ff9f43; --airdef:#3b82f6; --milmove:#22c55e; --infra:#a855f7;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;}
+  #app{display:grid;grid-template-rows:auto 1fr auto;height:100vh;}
+  header{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--panel);border-bottom:1px solid var(--border);flex-wrap:wrap;}
+  header h1{font-size:14px;margin:0 12px 0 0;font-weight:600;white-space:nowrap;}
+  .btnrow{display:flex;gap:6px;flex-wrap:wrap;}
+  button.filt{background:#1b2025;border:1px solid var(--border);color:var(--text);padding:5px 10px;border-radius:14px;font-size:12px;cursor:pointer;}
+  button.filt.active{background:#2d3338;border-color:#555;}
+  .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;vertical-align:middle;}
+  #main{display:grid;grid-template-columns:1fr 340px;min-height:0;}
+  #map{height:100%;width:100%;background:#0c0f12;}
+  #sidebar{background:var(--panel);border-left:1px solid var(--border);display:flex;flex-direction:column;min-height:0;}
+  #sidebar .hd{padding:10px 12px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;}
+  #sidebar .hd b{font-size:13px;}
+  #sidebar .hd span{font-size:11px;color:var(--muted);}
+  #feed{overflow-y:auto;flex:1;}
+  .item{padding:10px 12px;border-bottom:1px solid var(--border);cursor:pointer;}
+  .item:hover{background:#1b2025;}
+  .item .tag{display:inline-block;font-size:10px;padding:2px 6px;border-radius:8px;color:#0c0f12;font-weight:700;margin-bottom:4px;}
+  .item .meta{font-size:11px;color:var(--muted);margin-bottom:3px;}
+  .item .txt{font-size:12.5px;line-height:1.35;}
+  .item a{color:#7dd3fc;text-decoration:none;font-size:11px;}
+  #timeline{background:var(--panel);border-top:1px solid var(--border);padding:8px 12px;}
+  #timeline .hd{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:4px;}
+  #bars{display:flex;align-items:flex-end;gap:2px;height:60px;overflow-x:auto;}
+  .bar{min-width:14px;background:#3b82f6;border-radius:2px 2px 0 0;cursor:pointer;position:relative;flex-shrink:0;}
+  .bar.selected{background:#7dd3fc;}
+  .bar:hover{opacity:0.8;}
+  .bar .lbl{position:absolute;bottom:-16px;left:0;right:0;text-align:center;font-size:8px;color:var(--muted);white-space:nowrap;}
+  .clearday{font-size:11px;color:#7dd3fc;cursor:pointer;}
+  .popup-acct{display:block;font-size:11px;margin:2px 0;}
+  .leaflet-popup-content-wrapper{background:#13171b;color:#e7e9ea;}
+  .leaflet-popup-tip{background:#13171b;}
+</style>
+</head>
+<body>
+<div id="app">
+  <header>
+    <h1>🛰 Sahel OSINT Dashboard</h1>
+    <div class="btnrow" id="countryBtns"></div>
+    <div class="btnrow" id="categoryBtns"></div>
+    <div style="margin-left:auto;font-size:11px;color:var(--muted);" id="updatedStamp">updated --:--:--</div>
+  </header>
+  <div id="main">
+    <div id="map"></div>
+    <div id="sidebar">
+      <div class="hd"><b>Live Feed</b><span id="feedCount">0 posts</span></div>
+      <div id="feed"></div>
+    </div>
+  </div>
+  <div id="timeline">
+    <div class="hd"><span>Timeline (click a day to filter)</span><span class="clearday" id="clearDay" style="display:none;">clear day filter ✕</span></div>
+    <div id="bars"></div>
+  </div>
+</div>
+
+<script>
+const CATEGORY_COLORS = {
+  "Strike": getCss('--strike'),
+  "Combat Activity": getCss('--combat'),
+  "Air Defence": getCss('--airdef'),
+  "Military Movement": getCss('--milmove'),
+  "Infrastructure Incident": getCss('--infra'),
+};
+function getCss(v){ return getComputedStyle(document.documentElement).getPropertyValue(v).trim(); }
+
+const COUNTRY_VIEWS = {
+  "Mali":         [17.0, -4.0, 6],
+  "Niger":        [17.5, 9.5, 6],
+  "Burkina Faso": [12.2, -1.5, 7],
+  "Togo":         [8.6, 1.0, 8],
+  "Benin":        [9.3, 2.3, 8],
+};
+
+// ---- state (preserved across data refreshes) ----
+let state = {
+  activeCountries: new Set(),   // empty = all
+  activeCategories: new Set(),  // empty = all
+  selectedDay: null,            // 'YYYY-MM-DD' or null
+  firstLoad: true,
+};
+
+let map = L.map('map', {worldCopyJump:true}).setView([15, 0], 4.3);
+L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+  attribution: '&copy; OpenStreetMap &copy; CARTO',
+  subdomains: 'abcd', maxZoom: 19
+}).addTo(map);
+
+let markersLayer = L.layerGroup().addTo(map);
+let pinIndex = {}; // pinId -> {marker, pin}
+let lastDataset = null;
+
+function categoryDot(cat){
+  return `<span class="dot" style="background:${CATEGORY_COLORS[cat]||'#999'}"></span>`;
+}
+
+function buildFilterButtons(dataset){
+  const cWrap = document.getElementById('countryBtns');
+  const tWrap = document.getElementById('categoryBtns');
+  if(cWrap.childElementCount===0){
+    dataset.countries.forEach(c=>{
+      const b=document.createElement('button');
+      b.className='filt'; b.textContent=c;
+      b.onclick=()=>{
+        if(state.activeCountries.has(c)){ state.activeCountries.delete(c); b.classList.remove('active'); }
+        else{ state.activeCountries.add(c); b.classList.add('active');
+          const v=COUNTRY_VIEWS[c]; if(v) map.setView([v[0],v[1]], v[2]);
+        }
+        render();
+      };
+      b.dataset.country=c;
+      cWrap.appendChild(b);
+    });
+  }
+  if(tWrap.childElementCount===0){
+    dataset.categories.forEach(cat=>{
+      const b=document.createElement('button');
+      b.className='filt'; b.innerHTML=categoryDot(cat)+cat;
+      b.onclick=()=>{
+        if(state.activeCategories.has(cat)){ state.activeCategories.delete(cat); b.classList.remove('active'); }
+        else{ state.activeCategories.add(cat); b.classList.add('active'); }
+        render();
+      };
+      b.dataset.cat=cat;
+      tWrap.appendChild(b);
+    });
+  }
+}
+
+function dayOf(iso){
+  if(!iso) return 'unknown';
+  return iso.substring(0,10);
+}
+
+function passesFilters(post){
+  if(state.activeCountries.size>0 && !state.activeCountries.has(post.country)) return false;
+  if(state.activeCategories.size>0 && !state.activeCategories.has(post.category)) return false;
+  if(state.selectedDay && dayOf(post.createdAt)!==state.selectedDay) return false;
+  return true;
+}
+
+function render(){
+  if(!lastDataset) return;
+  const dataset = lastDataset;
+  const visiblePosts = dataset.posts.filter(passesFilters);
+  const visiblePinIds = new Set(visiblePosts.map(p=>p.pinId));
+
+  // ---- markers ----
+  markersLayer.clearLayers();
+  pinIndex = {};
+  dataset.pins.forEach(pin=>{
+    if(!visiblePinIds.has(pin.id)) return;
+    const postsInPin = visiblePosts.filter(p=>p.pinId===pin.id);
+    if(postsInPin.length===0) return;
+    const color = CATEGORY_COLORS[pin.category] || '#999';
+    const marker = L.circleMarker([pin.lat, pin.lon], {
+      radius: 8 + Math.min(postsInPin.length,5),
+      color:'#0c0f12', weight:1.5, fillColor: color, fillOpacity:0.9
+    });
+    let html = `<b>${pin.category}</b><br><span style="color:#8a9199;font-size:11px;">${pin.lat.toFixed(4)}, ${pin.lon.toFixed(4)} — ${pin.country}</span><hr style="border-color:#262b30;">`;
+    postsInPin.forEach(p=>{
+      html += `<span class="popup-acct">@${p.account} — <a href="${p.url}" target="_blank" style="color:#7dd3fc;">view post</a> <span style="color:#8a9199;">(${p.createdAt})</span></span>`;
+    });
+    marker.bindPopup(html);
+    marker.addTo(markersLayer);
+    pinIndex[pin.id] = {marker, pin};
+  });
+
+  // ---- feed ----
+  const feed = document.getElementById('feed');
+  feed.innerHTML = '';
+  document.getElementById('feedCount').textContent = `${visiblePosts.length} posts`;
+  visiblePosts.forEach(p=>{
+    const div = document.createElement('div');
+    div.className='item';
+    const color = CATEGORY_COLORS[p.category]||'#999';
+    div.innerHTML = `
+      <span class="tag" style="background:${color}">${p.category}</span>
+      <div class="meta">@${p.account} · ${p.createdAt} · ${p.country}</div>
+      <div class="txt">${escapeHtml(p.text)}</div>
+      <a href="${p.url}" target="_blank">open original post ↗</a>
+    `;
+    div.onclick=(e)=>{
+      if(e.target.tagName==='A') return;
+      const entry = pinIndex[p.pinId];
+      if(entry){
+        map.flyTo(entry.marker.getLatLng(), Math.max(map.getZoom(),8));
+        entry.marker.openPopup();
+      }
+    };
+    feed.appendChild(div);
+  });
+
+  // ---- timeline ----
+  renderTimeline(dataset);
+
+  document.getElementById('updatedStamp').textContent = 'updated ' + new Date().toLocaleTimeString();
+}
+
+function renderTimeline(dataset){
+  const countryCatFiltered = dataset.posts.filter(p=>{
+    if(state.activeCountries.size>0 && !state.activeCountries.has(p.country)) return false;
+    if(state.activeCategories.size>0 && !state.activeCategories.has(p.category)) return false;
+    return true;
+  });
+  const counts = {};
+  countryCatFiltered.forEach(p=>{
+    const d = dayOf(p.createdAt);
+    counts[d] = (counts[d]||0)+1;
+  });
+  const days = Object.keys(counts).sort();
+  const max = Math.max(1, ...days.map(d=>counts[d]));
+  const bars = document.getElementById('bars');
+  bars.innerHTML='';
+  days.forEach(d=>{
+    const h = Math.max(4, Math.round((counts[d]/max)*48));
+    const bar = document.createElement('div');
+    bar.className = 'bar' + (state.selectedDay===d ? ' selected':'');
+    bar.style.height = h+'px';
+    bar.title = `${d}: ${counts[d]} posts`;
+    bar.innerHTML = `<span class="lbl">${d.slice(5)}</span>`;
+    bar.onclick = ()=>{
+      state.selectedDay = (state.selectedDay===d) ? null : d;
+      document.getElementById('clearDay').style.display = state.selectedDay ? 'inline' : 'none';
+      render();
+    };
+    bars.appendChild(bar);
+  });
+}
+
+document.getElementById('clearDay').onclick = ()=>{
+  state.selectedDay = null;
+  document.getElementById('clearDay').style.display='none';
+  render();
+};
+
+function escapeHtml(s){
+  return (s||'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+async function loadData(){
+  try{
+    const res = await fetch('data.json?t=' + Date.now(), {cache:'no-store'});
+    const dataset = await res.json();
+    lastDataset = dataset;
+    buildFilterButtons(dataset);
+    render();
+  }catch(e){
+    console.error('Failed to load data.json', e);
+  }
+}
+
+loadData();
+setInterval(loadData, 60000); // re-read data file every 60s, preserves state/zoom because we never reset map view here
+</script>
+</body>
+</html>

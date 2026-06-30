@@ -1,0 +1,622 @@
+{
+  "generated_at": "2026-06-30T16:47:17.584780+00:00",
+  "window_start": "2026-06-01",
+  "countries": [
+    "Mali",
+    "Niger",
+    "Burkina Faso",
+    "Togo",
+    "Benin"
+  ],
+  "categories": [
+    "Strike",
+    "Air Defence",
+    "Combat Activity",
+    "Military Movement",
+    "Infrastructure Incident"
+  ],
+  "pins": [
+    {
+      "id": "pin_0",
+      "lat": 14.791352,
+      "lon": -5.998116,
+      "country": "Mali",
+      "category": "Strike",
+      "accounts": [
+        "AfricaaTT",
+        "GeoConfirmed"
+      ],
+      "postIds": [
+        "post_0",
+        "post_21"
+      ],
+      "count": 2
+    },
+    {
+      "id": "pin_1",
+      "lat": 15.05111,
+      "lon": -1.546111,
+      "country": "Mali",
+      "category": "Strike",
+      "accounts": [
+        "AfricaaTT"
+      ],
+      "postIds": [
+        "post_1"
+      ],
+      "count": 1
+    },
+    {
+      "id": "pin_2",
+      "lat": 11.2302382,
+      "lon": 4.0216257,
+      "country": "Mali",
+      "category": "Combat Activity",
+      "accounts": [
+        "AfricaaTT"
+      ],
+      "postIds": [
+        "post_2"
+      ],
+      "count": 1
+    },
+    {
+      "id": "pin_3",
+      "lat": 13.4735768,
+      "lon": 2.1791092,
+      "country": "Mali",
+      "category": "Military Movement",
+      "accounts": [
+        "AfricaaTT"
+      ],
+      "postIds": [
+        "post_3"
+      ],
+      "count": 1
+    },
+    {
+      "id": "pin_4",
+      "lat": 12.242809,
+      "lon": 7.676797,
+      "country": "Niger",
+      "category": "Military Movement",
+      "accounts": [
+        "AfricaaTT"
+      ],
+      "postIds": [
+        "post_4"
+      ],
+      "count": 1
+    },
+    {
+      "id": "pin_5",
+      "lat": 12.728947,
+      "lon": 3.963325,
+      "country": "Mali",
+      "category": "Military Movement",
+      "accounts": [
+        "AfricaaTT"
+      ],
+      "postIds": [
+        "post_5"
+      ],
+      "count": 1
+    },
+    {
+      "id": "pin_6",
+      "lat": 12.894374,
+      "lon": 13.838331,
+      "country": "Niger",
+      "category": "Strike",
+      "accounts": [
+        "AfricaaTT"
+      ],
+      "postIds": [
+        "post_6"
+      ],
+      "count": 1
+    },
+    {
+      "id": "pin_7",
+      "lat": 14.535972,
+      "lon": -4.09758,
+      "country": "Mali",
+      "category": "Military Movement",
+      "accounts": [
+        "AfricaaTT"
+      ],
+      "postIds": [
+        "post_7"
+      ],
+      "count": 1
+    },
+    {
+      "id": "pin_8",
+      "lat": 14.497307,
+      "lon": -4.196915,
+      "country": "Mali",
+      "category": "Military Movement",
+      "accounts": [
+        "AfricaaTT"
+      ],
+      "postIds": [
+        "post_8"
+      ],
+      "count": 1
+    },
+    {
+      "id": "pin_9",
+      "lat": 14.5212,
+      "lon": -4.07762,
+      "country": "Mali",
+      "category": "Military Movement",
+      "accounts": [
+        "AfricaaTT"
+      ],
+      "postIds": [
+        "post_9"
+      ],
+      "count": 1
+    },
+    {
+      "id": "pin_10",
+      "lat": 14.51851,
+      "lon": -4.0755,
+      "country": "Mali",
+      "category": "Military Movement",
+      "accounts": [
+        "AfricaaTT",
+        "WillUnderhill23"
+      ],
+      "postIds": [
+        "post_10",
+        "post_23"
+      ],
+      "count": 2
+    },
+    {
+      "id": "pin_11",
+      "lat": 14.51026,
+      "lon": -4.08556,
+      "country": "Mali",
+      "category": "Military Movement",
+      "accounts": [
+        "AfricaaTT"
+      ],
+      "postIds": [
+        "post_11"
+      ],
+      "count": 1
+    },
+    {
+      "id": "pin_12",
+      "lat": 14.52116,
+      "lon": -4.074406,
+      "country": "Mali",
+      "category": "Strike",
+      "accounts": [
+        "AfricaaTT"
+      ],
+      "postIds": [
+        "post_12"
+      ],
+      "count": 1
+    },
+    {
+      "id": "pin_13",
+      "lat": 14.499427,
+      "lon": -4.09058,
+      "country": "Mali",
+      "category": "Military Movement",
+      "accounts": [
+        "AfricaaTT"
+      ],
+      "postIds": [
+        "post_13"
+      ],
+      "count": 1
+    },
+    {
+      "id": "pin_14",
+      "lat": 14.496333,
+      "lon": -4.079972,
+      "country": "Mali",
+      "category": "Strike",
+      "accounts": [
+        "AfricaaTT"
+      ],
+      "postIds": [
+        "post_14"
+      ],
+      "count": 1
+    },
+    {
+      "id": "pin_15",
+      "lat": 14.498003,
+      "lon": -4.195233,
+      "country": "Mali",
+      "category": "Combat Activity",
+      "accounts": [
+        "AfricaaTT"
+      ],
+      "postIds": [
+        "post_15"
+      ],
+      "count": 1
+    },
+    {
+      "id": "pin_16",
+      "lat": 14.5288395,
+      "lon": -4.0995137,
+      "country": "Mali",
+      "category": "Combat Activity",
+      "accounts": [
+        "AfricaaTT"
+      ],
+      "postIds": [
+        "post_16"
+      ],
+      "count": 1
+    },
+    {
+      "id": "pin_17",
+      "lat": 15.9159449,
+      "lon": -3.9821348,
+      "country": "Mali",
+      "category": "Strike",
+      "accounts": [
+        "AfricaaTT"
+      ],
+      "postIds": [
+        "post_17"
+      ],
+      "count": 1
+    },
+    {
+      "id": "pin_18",
+      "lat": 6.435979,
+      "lon": 3.285542,
+      "country": "Benin",
+      "category": "Military Movement",
+      "accounts": [
+        "AfricaaTT"
+      ],
+      "postIds": [
+        "post_18"
+      ],
+      "count": 1
+    },
+    {
+      "id": "pin_19",
+      "lat": 11.034898,
+      "lon": 0.932446,
+      "country": "Mali",
+      "category": "Military Movement",
+      "accounts": [
+        "AfricaaTT"
+      ],
+      "postIds": [
+        "post_19"
+      ],
+      "count": 1
+    },
+    {
+      "id": "pin_20",
+      "lat": 15.5270463,
+      "lon": -0.4764877,
+      "country": "Mali",
+      "category": "Military Movement",
+      "accounts": [
+        "GeoConfirmed"
+      ],
+      "postIds": [
+        "post_20"
+      ],
+      "count": 1
+    },
+    {
+      "id": "pin_21",
+      "lat": 18.432609,
+      "lon": 1.409128,
+      "country": "Mali",
+      "category": "Strike",
+      "accounts": [
+        "WillUnderhill23"
+      ],
+      "postIds": [
+        "post_22"
+      ],
+      "count": 1
+    }
+  ],
+  "posts": [
+    {
+      "account": "AfricaaTT",
+      "text": "🇲🇱 #Mali: Russian Africa Corps launched a FPV-drone strikes against a JNIM \"fuel depot\" in Ndoukala, Ségou Region. The date(s) of the strikes is unclear.\n\n📌 Geolocation: (14.791352, -5.998116) https://t.co/ENiqwbz84E https://t.co/weeY66beVQ",
+      "url": "https://x.com/AfricaaTT/status/2069879504282034513",
+      "createdAt": "Wed Jun 24 20:25:04 +0000 2026",
+      "lat": 14.791352,
+      "lon": -5.998116,
+      "country": "Mali",
+      "category": "Strike",
+      "id": "post_0",
+      "pinId": "pin_0"
+    },
+    {
+      "account": "AfricaaTT",
+      "text": "🇲🇱 #Mali: Russian Africa Corps launched an airstrike against JNIM fighters in Kirnya, Mopti Region on June 15. \n\n📌 Geolocation: (15.051110, -1.546111) https://t.co/i2eBVkwKi6 https://t.co/LTbF0BWFGZ",
+      "url": "https://x.com/AfricaaTT/status/2069649878364426500",
+      "createdAt": "Wed Jun 24 05:12:37 +0000 2026",
+      "lat": 15.05111,
+      "lon": -1.546111,
+      "country": "Mali",
+      "category": "Strike",
+      "id": "post_1",
+      "pinId": "pin_1"
+    },
+    {
+      "account": "AfricaaTT",
+      "text": "🇳🇬 #Nigeria: A Pro-IS channel claimed Islamic State - Sahel Province (ISSP) targeted JNIM camps “along the border between Kebbi and Niger states” on June 14.\n\nThe account shared a map with a marker placed east of the Illoka Oje Forest in Kebbi State, where JNIM and ISSP have recently clashed. Below is our visualization of recent ISSP-JNIM clashes in Nigeria.\n\n📌 Marker from Pro-IS map: (11.2302382, 4.0216257) https://t.co/RdozsmMjpK",
+      "url": "https://x.com/AfricaaTT/status/2067700307383947602",
+      "createdAt": "Thu Jun 18 20:05:43 +0000 2026",
+      "lat": 11.2302382,
+      "lon": 4.0216257,
+      "country": "Mali",
+      "category": "Combat Activity",
+      "id": "post_2",
+      "pinId": "pin_2"
+    },
+    {
+      "account": "AfricaaTT",
+      "text": "🇳🇪#Niger: Terrorists launched an attack on Niamey Airport in Niger. The attack was successfully repelled and the vehicle used was found. This is the second attack on the airport this year, with the first occurring in January. \n\n📌Geolocation: (13.4735768, 2.1791092)\nhttps://t.co/nC4eqXnRak",
+      "url": "https://x.com/AfricaaTT/status/2067642736803508701",
+      "createdAt": "Thu Jun 18 16:16:58 +0000 2026",
+      "lat": 13.4735768,
+      "lon": 2.1791092,
+      "country": "Mali",
+      "category": "Military Movement",
+      "id": "post_3",
+      "pinId": "pin_3"
+    },
+    {
+      "account": "AfricaaTT",
+      "text": "🇳🇬 #Nigeria: The Nigerian Armed Forces launch Operation Clean Sweep III in the aftermath of the killing of Ret. General Abubakar. \n\nThe coordinates shown in one image from the operation match the location of recent ISR flights over Matazu LGA in Katsina State.\n\n📌 Geolocation: (12.242809, 7.676797) https://t.co/Gi1V60mLVC",
+      "url": "https://x.com/AfricaaTT/status/2066559723566977128",
+      "createdAt": "Mon Jun 15 16:33:27 +0000 2026",
+      "lat": 12.242809,
+      "lon": 7.676797,
+      "country": "Niger",
+      "category": "Military Movement",
+      "id": "post_4",
+      "pinId": "pin_4"
+    },
+    {
+      "account": "AfricaaTT",
+      "text": "🇳🇬 #Nigeria: Islamic State - Sahel Province (ISSP) (\"Lakurawa\") massacred 20 civilians in Feske Rafi, Kebbi State. \n\n📌 Feske Rafi location: (12.728947, 3.963325) https://t.co/YobGhSeMaL https://t.co/c9NveWjOlK",
+      "url": "https://x.com/AfricaaTT/status/2065988479062839459",
+      "createdAt": "Sun Jun 14 02:43:32 +0000 2026",
+      "lat": 12.728947,
+      "lon": 3.963325,
+      "country": "Mali",
+      "category": "Military Movement",
+      "id": "post_5",
+      "pinId": "pin_5"
+    },
+    {
+      "account": "AfricaaTT",
+      "text": "🇳🇬 #Nigeria: NAF launched airstrikes against ISWAP convoys between Cross Kauwa and Ali Sherifti, Borno State on June 7. \n\nThe coordinates shown in the video align with small patches of thermal scarring observed in low-resolution satellite imagery.\n\n📌 Geolocation: (12.894374, 13.838331) https://t.co/JLR6IyREXA",
+      "url": "https://x.com/AfricaaTT/status/2064366513394458907",
+      "createdAt": "Tue Jun 09 15:18:25 +0000 2026",
+      "lat": 12.894374,
+      "lon": 13.838331,
+      "country": "Niger",
+      "category": "Strike",
+      "id": "post_6",
+      "pinId": "pin_6"
+    },
+    {
+      "account": "AfricaaTT",
+      "text": "@ 10:00 JNIM fighters film themselves inside part of the FAMa base in Sévaré.   \n\n📌Geolocation: (14.535972, -4.097580) (12/12) https://t.co/26jN8EmACC",
+      "url": "https://x.com/AfricaaTT/status/2064129571906040240",
+      "createdAt": "Mon Jun 08 23:36:54 +0000 2026",
+      "lat": 14.535972,
+      "lon": -4.09758,
+      "country": "Mali",
+      "category": "Military Movement",
+      "id": "post_7",
+      "pinId": "pin_7"
+    },
+    {
+      "account": "AfricaaTT",
+      "text": "@ 9:05 JNIM fighters film themselves inside a police station in Mopti.   \n\n📌Geolocation: (14.497307, -4.196915) (11/12) https://t.co/WCfnYNcRCZ",
+      "url": "https://x.com/AfricaaTT/status/2064129569183989761",
+      "createdAt": "Mon Jun 08 23:36:53 +0000 2026",
+      "lat": 14.497307,
+      "lon": -4.196915,
+      "country": "Mali",
+      "category": "Military Movement",
+      "id": "post_8",
+      "pinId": "pin_8"
+    },
+    {
+      "account": "AfricaaTT",
+      "text": "@ 8:18 A large fire can be seen at part of a FAMa base in Sévaré.  \n\n📌Geolocation: (14.521200, -4.077620) (10/12) https://t.co/KH7wHURp8i",
+      "url": "https://x.com/AfricaaTT/status/2064129566306672774",
+      "createdAt": "Mon Jun 08 23:36:52 +0000 2026",
+      "lat": 14.5212,
+      "lon": -4.07762,
+      "country": "Mali",
+      "category": "Military Movement",
+      "id": "post_9",
+      "pinId": "pin_9"
+    },
+    {
+      "account": "AfricaaTT",
+      "text": "@ 7:29 JNIM drone drops an explosive on Africa Corps troops near Aero L-39 Albatros fighter jets sitting on the tarmac. Several troops were killed or wounded.   \n\n\"Targeting Russian fighter jets and their crews inside (Sévaré) airport\"  \n\n📌Geolocation: (14.518510, -4.075500) (9/12)",
+      "url": "https://x.com/AfricaaTT/status/2064129562976420029",
+      "createdAt": "Mon Jun 08 23:36:52 +0000 2026",
+      "lat": 14.51851,
+      "lon": -4.0755,
+      "country": "Mali",
+      "category": "Military Movement",
+      "id": "post_10",
+      "pinId": "pin_10"
+    },
+    {
+      "account": "AfricaaTT",
+      "text": "@ 6:50 &amp; @ 7:12 JNIM drones drop explosives on a FAMa MIL Mi-24 sitting on the tarmac.   \n\n📌Geolocation #1: (14.510260, -4.085560)\n📌Geolocation #2: (14.509990, -4.085570) (8/12) https://t.co/fsTF0I3BGP",
+      "url": "https://x.com/AfricaaTT/status/2064129559524413635",
+      "createdAt": "Mon Jun 08 23:36:51 +0000 2026",
+      "lat": 14.51026,
+      "lon": -4.08556,
+      "country": "Mali",
+      "category": "Military Movement",
+      "id": "post_11",
+      "pinId": "pin_11"
+    },
+    {
+      "account": "AfricaaTT",
+      "text": "@ 6:30 JNIM drone drops an explosive on Africa Corps troops. Several troops were killed or wounded.   \n\n\"Targeting Sévaré Airport with mortar artillery\"  \n\n📌Geolocation: (14.521160, -4.074406)  (7/12) https://t.co/fFe3GDB2py",
+      "url": "https://x.com/AfricaaTT/status/2064129556492042399",
+      "createdAt": "Mon Jun 08 23:36:50 +0000 2026",
+      "lat": 14.52116,
+      "lon": -4.074406,
+      "country": "Mali",
+      "category": "Strike",
+      "id": "post_12",
+      "pinId": "pin_12"
+    },
+    {
+      "account": "AfricaaTT",
+      "text": "@ 5:48 JNIM drone drops an explosive on FAMa/Africa Corps troops.   \n\n📌Geolocation: (14.499427, -4.090580) (6/12) https://t.co/xIftfhNH7O",
+      "url": "https://x.com/AfricaaTT/status/2064129553409188248",
+      "createdAt": "Mon Jun 08 23:36:49 +0000 2026",
+      "lat": 14.499427,
+      "lon": -4.09058,
+      "country": "Mali",
+      "category": "Military Movement",
+      "id": "post_13",
+      "pinId": "pin_13"
+    },
+    {
+      "account": "AfricaaTT",
+      "text": "@ 5:29 Drone footage shows the Sévaré airport. \n\n\"Targeting Sévaré Airport with mortar artillery\"  \n\n📌Geolocation: (14.496333, -4.079972)  (5/12) https://t.co/LqJ53jtQAs",
+      "url": "https://x.com/AfricaaTT/status/2064129550280249852",
+      "createdAt": "Mon Jun 08 23:36:49 +0000 2026",
+      "lat": 14.496333,
+      "lon": -4.079972,
+      "country": "Mali",
+      "category": "Strike",
+      "id": "post_14",
+      "pinId": "pin_14"
+    },
+    {
+      "account": "AfricaaTT",
+      "text": "@ 4:45 JNIM fighters film themselves engaging in a firefight near government buildings in Mopti.   \n\n📌Geolocation: (14.498003, -4.195233) (4/12) https://t.co/fQHrZdB43K",
+      "url": "https://x.com/AfricaaTT/status/2064129547147038819",
+      "createdAt": "Mon Jun 08 23:36:48 +0000 2026",
+      "lat": 14.498003,
+      "lon": -4.195233,
+      "country": "Mali",
+      "category": "Combat Activity",
+      "id": "post_15",
+      "pinId": "pin_15"
+    },
+    {
+      "account": "AfricaaTT",
+      "text": "@ 2:30 - 3:30 JNIM fighters film themselves engaging in a firefight near military and government buildings in Sévaré.   \n\n📌Geolocation: (14.5288395, -4.0995137) (2/12) https://t.co/IKeDSHKXbi",
+      "url": "https://x.com/AfricaaTT/status/2064129541228949997",
+      "createdAt": "Mon Jun 08 23:36:46 +0000 2026",
+      "lat": 14.5288395,
+      "lon": -4.0995137,
+      "country": "Mali",
+      "category": "Combat Activity",
+      "id": "post_16",
+      "pinId": "pin_16"
+    },
+    {
+      "account": "AfricaaTT",
+      "text": "🇲🇱 #Mali: Russian Africa Corps conducted an FPV drone strike on a fuel depot used by JNIM near Niafunké, just across the Niger River in the Tombouctou Region. Russian Africa Corps can be seen assembling these FPV drones a day before the strike.\n\n📌Geolocation: (15.9159449, -3.9821348)",
+      "url": "https://x.com/AfricaaTT/status/2062567564455158229",
+      "createdAt": "Thu Jun 04 16:10:02 +0000 2026",
+      "lat": 15.9159449,
+      "lon": -3.9821348,
+      "country": "Mali",
+      "category": "Strike",
+      "id": "post_17",
+      "pinId": "pin_17"
+    },
+    {
+      "account": "AfricaaTT",
+      "text": "🇳🇬 #Nigeria - 🇺🇸 #US: Nigerian Special Boat Service members and US 3rd Special Forces Group holding joint casualty recovery and stabilization training at the Joint Maritime Security Training Center in Lagos, Nigeria.\n\n📌 Geolocation: (6.435979, 3.285542) https://t.co/4CvSIsntZx https://t.co/SBJnZiBltR",
+      "url": "https://x.com/AfricaaTT/status/2062359330037305778",
+      "createdAt": "Thu Jun 04 02:22:35 +0000 2026",
+      "lat": 6.435979,
+      "lon": 3.285542,
+      "country": "Benin",
+      "category": "Military Movement",
+      "id": "post_18",
+      "pinId": "pin_18"
+    },
+    {
+      "account": "AfricaaTT",
+      "text": "🇧🇯 #Benin: JNIM attacked two Beninese Army (FAB) camps in Koualou, Atakora, on May 25. \n\n📌 Geolocation of camp #1: (11.034898, 0.932446) https://t.co/cL0Tst2phK\n\n📌 Geolocation of camp #2: (11.029286, 0.928088)\nhttps://t.co/D0k116O0rn https://t.co/DxSFWi62fW",
+      "url": "https://x.com/AfricaaTT/status/2061246135818223719",
+      "createdAt": "Mon Jun 01 00:39:09 +0000 2026",
+      "lat": 11.034898,
+      "lon": 0.932446,
+      "country": "Mali",
+      "category": "Military Movement",
+      "id": "post_19",
+      "pinId": "pin_19"
+    },
+    {
+      "account": "GeoConfirmed",
+      "text": "GeoConfirmed conflictmap Africa.\n\nRussian Africa Corps took control over NTillit\n\n15.5270463, -0.4764877\n7C7XGGGF+RC I-n-Tillit, Mali\n\nGeoLocated by @war_cube\n\nGeolocation: \nhttps://t.co/Mil3ciWf9a\n\nLocation: \nhttps://t.co/FMrfnZdcBA\n\nSources: \nhttps://t.co/QCk4wugjqw\n\nVisit our map: https://t.co/aMy5IRru05",
+      "url": "https://x.com/GeoConfirmed/status/2071603783075827754",
+      "createdAt": "Mon Jun 29 14:36:45 +0000 2026",
+      "lat": 15.5270463,
+      "lon": -0.4764877,
+      "country": "Mali",
+      "category": "Military Movement",
+      "id": "post_20",
+      "pinId": "pin_20"
+    },
+    {
+      "account": "GeoConfirmed",
+      "text": "GeoConfirmed conflictmap Africa.\n\nRussian Africa Corps launched a FPV-drone strikes against a JNIM \"fuel depot\" in Ndoukala, Ségou Region\n\n14.791352, -5.998116\n7C6PQ2R2+GQ Ndoukala, Mali\n\nGeoLocated by @AfricaaTT and @federicoborsar1\n\nGeolocation: \nhttps://t.co/VYT3nKDBNY\nhttps://t.co/IHBrzz6vej\n\nLocation: \nhttps://t.co/PA6KNmAX4v\n\nSources: \n(1/3)\nhttps://t.co/5ceIptbWZ6\n\nVisit our map: https://t.co/aMy5IRru05",
+      "url": "https://x.com/GeoConfirmed/status/2071603645666226331",
+      "createdAt": "Mon Jun 29 14:36:12 +0000 2026",
+      "lat": 14.791352,
+      "lon": -5.998116,
+      "country": "Mali",
+      "category": "Strike",
+      "id": "post_21",
+      "pinId": "pin_0"
+    },
+    {
+      "account": "WillUnderhill23",
+      "text": "Mali 🇲🇱️25/04/2026\n\nJNIM shelling Fama and Africa Corps troops during their assault on Kidal (10:16-10:32). \n\n18.432609, 1.409128\n\n@GeoConfirmed @AfricaaTT @influhunter https://t.co/y43ImJfjC4",
+      "url": "https://x.com/WillUnderhill23/status/2065007608847536562",
+      "createdAt": "Thu Jun 11 09:45:54 +0000 2026",
+      "lat": 18.432609,
+      "lon": 1.409128,
+      "country": "Mali",
+      "category": "Strike",
+      "id": "post_22",
+      "pinId": "pin_21"
+    },
+    {
+      "account": "WillUnderhill23",
+      "text": "Mali 🇲🇱25/04/2026  \n\nTwo men, reportedly Africa Corps PMC, were hit by a grenade dropped by a JNIM  FPV drone at the Sévaré Airport.   \n\n14.518437, -4.075564\n\n@GeoConfirmed\nto complement your geolocs @Zeldamices\n@KargnHasret\n@SahelAlerte\n@SimNasr https://t.co/RTcVClsnrr",
+      "url": "https://x.com/WillUnderhill23/status/2062475477860626609",
+      "createdAt": "Thu Jun 04 10:04:07 +0000 2026",
+      "lat": 14.518437,
+      "lon": -4.075564,
+      "country": "Mali",
+      "category": "Military Movement",
+      "id": "post_23",
+      "pinId": "pin_10"
+    }
+  ]
+}
